@@ -61,7 +61,6 @@ export default function CourseList() {
       </section>
       <section className="panel">
         <div className="panel-header"><h2>My Courses</h2><span className="small-note">{courses.length} courses</span></div>
-        <p className="todo">크리스마스까지 공부할 과목을 하나씩 추가해 보세요.</p>
         <form className="add-form" onSubmit={handleAdd}>
           <input className="input" value={newName} onChange={event => setNewName(event.target.value)} placeholder="새 과목명을 입력하세요" aria-label="새 과목명" />
           <button className="btn primary" type="submit">+ Add Course</button>
