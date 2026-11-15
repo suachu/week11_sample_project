@@ -7,6 +7,7 @@ export default function CourseList() {
   const [courses, setCourses] = useState(initialCourses);
   const [newName, setNewName] = useState('');
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
 
   // [제공] 삭제 기능: filter로 새 배열을 만들어 업데이트합니다.
   function handleDelete(id) {
@@ -36,12 +37,20 @@ export default function CourseList() {
     setError('');
   }
 
-  // TODO 2 (필수): 완료 상태 변경 기능을 구현하세요.
+  // 선택한 과목의 완료 상태만 반대로 바꿉니다.
   function handleToggle(id) {
-    // TODO: map과 spread(...)를 사용하여 해당 id의 completed를 반전
+    setCourses(previous => previous.map(course => {
+      if (course.id === id) {
+        return { ...course, completed: !course.completed };
+      }
+      return course;
+    }));
   }
 
   const doneCount = courses.filter(course => course.completed).length;
+  const filteredCourses = courses.filter(course =>
+    course.name.toLowerCase().includes(search.trim().toLowerCase())
+  );
 
   return (
     <>
@@ -58,9 +67,22 @@ export default function CourseList() {
           <button className="btn primary" type="submit">+ Add Course</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
+        <div className="tools">
+          <input
+            className="input"
+            type="search"
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            placeholder="과목명을 검색하세요"
+            aria-label="과목명 검색"
+          />
+        </div>
         <div className="list-head"><span>COURSE</span><span>CATEGORY</span><span>ACTIONS</span></div>
         {courses.length === 0 && <div className="empty">등록된 과목이 없습니다.</div>}
-        {courses.map(course => (
+        {courses.length > 0 && filteredCourses.length === 0 && (
+          <div className="empty">검색 결과가 없습니다.</div>
+        )}
+        {filteredCourses.map(course => (
           <CourseItem key={course.id} course={course} onDelete={handleDelete} onToggle={handleToggle} />
         ))}
       </section>
